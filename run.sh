@@ -14,6 +14,8 @@ CONTAINER_NAME_FILE="container.name"
 VERSION_NAME="0.0.1"
 VERSION_NAME_FILE="VERSION"
 
+DB_DATA_FOLDER_FILE="storage.dir"
+
 require_file() {
     if [ ! -f "$CURRENT_DIR/$1" ]; then
         echo "Required file $1 not found, exiting..."
@@ -46,11 +48,22 @@ verify_run() {
 #    -v /var/lib/dockerapp/forestdb:/var/lib/postgresql \
 
 run_container() {
+    mount_opt=""
+    if [ -f "$CURRENT_DIR/$DB_DATA_FOLDER_FILE" ]; then
+        data_dir=$(cat "$CURRENT_DIR/$DB_DATA_FOLDER_FILE")
+        
+        # Check if $data_dir is not empty (non-zero length)
+        if [ -n "$data_dir" ]; then
+            echo "Using database data folder: $data_dir"
+            mount_opt="-v $data_dir:/var/lib/postgres"
+        fi
+    fi
     docker run -d \
     --name $CONTAINER_NAME \
     --network $NETWORK_NAME \
     -p $HOST_PORT:5432 \
     -v ./$MASTER_USER_PASSWORDFILE:/run/secrets/$MASTER_USER_PASSWORDFILE:ro \
+    $mount_opt \
     $IMAGE_NAME:$VERSION_NAME
 }
 
