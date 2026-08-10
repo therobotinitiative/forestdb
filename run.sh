@@ -44,7 +44,6 @@ verify_run() {
 }
 
 #    -v /var/lib/dockerapp/forestdb:/var/lib/postgresql \
-#    -v ./bunnygree.secret:/run/secrets/bunnygree.secret:ro \
 
 run_container() {
     docker run -d \
@@ -59,11 +58,6 @@ usage() {
     echo "RTFM!"
     exit 0
 }
-
-if [ $# -lt 1 ]; then
-    echo "try help"
-    exit 0
-fi
 
 if [ $1 = "--help" ]; then
     usage
