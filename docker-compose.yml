@@ -1,0 +1,18 @@
+version: '3.8'
+
+networks:
+  default:
+    name: ${NETWORK_NAME}
+    external: true
+
+services:
+  forestdb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME}:${VERSION_NAME}
+    container_name: ${CONTAINER_NAME}
+    ports:
+      - "${HOST_PORT}:5432"
+    volumes:
+      - ./${MASTER_USER_PASSWORDFILE}:/run/secrets/${MASTER_USER_PASSWORDFILE}:ro

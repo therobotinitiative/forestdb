@@ -55,7 +55,7 @@ run_container() {
         # Check if $data_dir is not empty (non-zero length)
         if [ -n "$data_dir" ]; then
             echo "Using database data folder: $data_dir"
-            mount_opt="-v $data_dir:/var/lib/postgres"
+            mount_opt="-v $data_dir:/var/lib/postgresql"
         fi
     fi
     docker run -d \
