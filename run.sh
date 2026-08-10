@@ -61,6 +61,7 @@ run_container() {
     docker run -d \
     --name $CONTAINER_NAME \
     --network $NETWORK_NAME \
+    --restart unless-stopped \
     -p $HOST_PORT:5432 \
     -v ./$MASTER_USER_PASSWORDFILE:/run/secrets/$MASTER_USER_PASSWORDFILE:ro \
     $mount_opt \

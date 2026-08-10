@@ -79,7 +79,10 @@ EOF
 }
 
 usage() {
-    echo "RTFM!"
+    echo "Options:"
+    echo "  -d, --down: Bring down the container"
+    echo "  -u, --up:   Bring up the container"
+    echo "  -h, --help: This help"
     exit 0
 }
 

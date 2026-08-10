@@ -12,6 +12,7 @@ services:
       dockerfile: Dockerfile
     image: ${IMAGE_NAME}:${VERSION_NAME}
     container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
     ports:
       - "${HOST_PORT}:5432"
     volumes:
