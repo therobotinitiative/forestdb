@@ -7,6 +7,14 @@ read -p "[*] Database name: " dbname
 read -p "[*] Database user: " dbuser
 read -p "[*] Password file: " pwdfile
 
+# Check if the container is running using docker ps filter
+if [ $(docker ps -q -f name="^/${CONTAINER_NAME}$" -f status=running | wc -l) -gt 0 ]; then
+    echo "[*] Container '$CONTAINER_NAME' is running."
+else
+    echo "[!] Container '$CONTAINER_NAME' is NOT running."
+    exit 1
+fi
+
 if [ ! -f "$pwdfile" ]; then
     echo "[!] Password file not found on host"
     exit 1
